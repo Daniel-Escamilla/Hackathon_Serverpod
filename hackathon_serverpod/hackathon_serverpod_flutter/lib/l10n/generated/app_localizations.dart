@@ -2012,6 +2012,36 @@ abstract class AppLocalizations {
   /// **'Salir'**
   String get leaveHomeConfirm;
 
+  /// Button at the bottom of the group tab that deletes the account for good
+  ///
+  /// In es, this message translates to:
+  /// **'Borrar mi cuenta'**
+  String get deleteAccountAction;
+
+  /// Title of the dialog that confirms deleting the account
+  ///
+  /// In es, this message translates to:
+  /// **'¿Borrar tu cuenta?'**
+  String get deleteAccountTitle;
+
+  /// Body of the dialog that confirms deleting the account
+  ///
+  /// In es, this message translates to:
+  /// **'Se borrarán tu cuenta, tu correo y tu acceso con Google. Saldrás de tu casa y tu nombre desaparecerá de su historial. No se puede deshacer.'**
+  String get deleteAccountBody;
+
+  /// Confirmation button for deleting the account
+  ///
+  /// In es, this message translates to:
+  /// **'Borrar cuenta'**
+  String get deleteAccountConfirm;
+
+  /// Shown on the welcome screen after deleting the account
+  ///
+  /// In es, this message translates to:
+  /// **'Tu cuenta se ha borrado.'**
+  String get accountDeletedNotice;
+
   /// Shown on the create-or-join screen after leaving on your own
   ///
   /// In es, this message translates to:

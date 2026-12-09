@@ -39,6 +39,30 @@ import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
 import 'protocol.dart' as _il2as5qe;
 
+/// The signed-in user's own account.
+/// {@category Endpoint}
+class EndpointAccount extends _isc.EndpointRef {
+  EndpointAccount(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'account';
+
+  /// Deletes the signed-in user's account, as Google Play requires an app
+  /// with accounts to offer from inside it.
+  ///
+  /// They first leave their home exactly as "leave" does, so the admin role
+  /// passes on. Their membership rows are kept, because the home's history
+  /// and the others' balances add up through them, but they no longer say who
+  /// it was: no name, no picture, and a random id in place of theirs. Then
+  /// the auth user goes, and with it, by cascade, the email account and
+  /// password, the Google link and every session and refresh token.
+  _ida.Future<void> deleteAccount() => caller.callServerEndpoint<void>(
+    'account',
+    'deleteAccount',
+    {},
+  );
+}
+
 /// By extending [EmailIdpBaseEndpoint], the email identity provider endpoints
 /// are made available on the server and enable the corresponding sign-in widget
 /// on the client.
@@ -844,6 +868,7 @@ class Client extends _isc.ServerpodClientShared {
              disconnectStreamsOnLostInternetConnection,
          httpClientOverride: httpClientOverride,
        ) {
+    account = EndpointAccount(this);
     emailIdp = EndpointEmailIdp(this);
     googleIdp = EndpointGoogleIdp(this);
     jwtRefresh = EndpointJwtRefresh(this);
@@ -855,6 +880,8 @@ class Client extends _isc.ServerpodClientShared {
     wallet = EndpointWallet(this);
     modules = Modules(this);
   }
+
+  late final EndpointAccount account;
 
   late final EndpointEmailIdp emailIdp;
 
@@ -878,6 +905,7 @@ class Client extends _isc.ServerpodClientShared {
 
   @override
   Map<String, _isc.EndpointRef> get endpointRefLookup => {
+    'account': account,
     'emailIdp': emailIdp,
     'googleIdp': googleIdp,
     'jwtRefresh': jwtRefresh,

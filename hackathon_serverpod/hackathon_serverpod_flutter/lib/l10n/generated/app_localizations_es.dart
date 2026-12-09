@@ -1078,6 +1078,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get leaveHomeConfirm => 'Salir';
 
   @override
+  String get deleteAccountAction => 'Borrar mi cuenta';
+
+  @override
+  String get deleteAccountTitle => '¿Borrar tu cuenta?';
+
+  @override
+  String get deleteAccountBody =>
+      'Se borrarán tu cuenta, tu correo y tu acceso con Google. Saldrás de tu casa y tu nombre desaparecerá de su historial. No se puede deshacer.';
+
+  @override
+  String get deleteAccountConfirm => 'Borrar cuenta';
+
+  @override
+  String get accountDeletedNotice => 'Tu cuenta se ha borrado.';
+
+  @override
   String get leftHomeNotice =>
       'Has salido de la casa. Puedes crear otra o unirte con un código.';
 

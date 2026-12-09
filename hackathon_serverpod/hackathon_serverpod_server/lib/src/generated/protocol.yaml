@@ -1,3 +1,5 @@
+account:
+  - deleteAccount:
 emailIdp:
   - startRegistration:
   - login:
