@@ -111,7 +111,7 @@ class SmtpEmailSender {
       await send(message, _server);
     } catch (e, stackTrace) {
       session.log(
-        'Failed to send "$subject" to $to over SMTP.',
+        'Failed to send an auth code email to $to over SMTP.',
         level: LogLevel.error,
         exception: e,
         stackTrace: stackTrace,
