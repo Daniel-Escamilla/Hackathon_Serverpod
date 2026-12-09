@@ -28,8 +28,15 @@ late final Client client;
 /// The "Web application" OAuth client from Google Cloud Console. Not a secret:
 /// its secret lives in the server's passwords.yaml. Android and iOS use it too,
 /// as the server client, and are recognised by their own package and SHA-1.
-const googleWebClientId =
-    '266308220325-jvpioj5f1pldrqqj7ika3ujqrfmb22n5.apps.googleusercontent.com';
+///
+/// A build for another server, whose Google project is not the team's (the
+/// Play build on the Contabo VPS), passes its own with
+/// `--dart-define=GOOGLE_WEB_CLIENT_ID=...`.
+const googleWebClientId = String.fromEnvironment(
+  'GOOGLE_WEB_CLIENT_ID',
+  defaultValue:
+      '266308220325-jvpioj5f1pldrqqj7ika3ujqrfmb22n5.apps.googleusercontent.com',
+);
 
 /// Where Google sends the web app back: Serverpod's `/auth/callback` route
 /// when Serverpod serves the app, or under `flutter run` (debug), where
