@@ -5,6 +5,7 @@ import 'package:serverpod_auth_idp_server/providers/email.dart';
 import 'package:serverpod_auth_idp_server/providers/google.dart';
 import 'package:serverpod_cloud_storage/serverpod_cloud_storage.dart';
 
+import 'src/auth/smtp_email.dart';
 import 'src/cache_busting.dart';
 import 'src/generated/serverpod.dart';
 import 'src/web/routes/app_config_route.dart';
@@ -30,9 +31,12 @@ void run(List<String> args) async {
       // staging and production they are sent through the Serverpod Cloud email
       // service. If you want to use a custom provider for sending emails, use
       // `EmailIdpConfigFromPasswords`.
-      ServerpodCloudEmailIdpConfig(
-        appDisplayName: 'KarmaHome',
-      ),
+      // A self-hosted server (the Contabo VPS) has no Cloud email service, so
+      // it sends the codes over SMTP when `smtpPassword` is set.
+      SmtpEmailSender.fromPasswords(pod, appName: 'KarmaHome')?.config() ??
+          ServerpodCloudEmailIdpConfig(
+            appDisplayName: 'KarmaHome',
+          ),
       // Sign in with Google, from `googleClientSecret` in passwords.yaml.
       // Skipped when that key is missing, so a server without it still boots
       // and only the Google button fails.
