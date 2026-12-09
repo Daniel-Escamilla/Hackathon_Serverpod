@@ -1,0 +1,56 @@
+# The backend on the Contabo VPS (144.91.68.150, SSH alias whoshuman-vps), next
+# to whoshuman, telegrupos and choiz. Caddy on the host terminates HTTPS and proxies:
+#   karmahome.144-91-68-150.sslip.io      -> 127.0.0.1:8482 (web app + /auth/callback)
+#   karmahome-api.144-91-68-150.sslip.io  -> 127.0.0.1:8480 (API)
+# Insights stays on 127.0.0.1:8481, reachable only through an SSH tunnel.
+#
+# deploy.sh beside this file builds the image here and loads it there; the
+# secrets live in /opt/karmahome/.env on the VPS, never in git.
+
+name: karmahome
+
+services:
+  server:
+    image: hackathon-serverpod:contabo
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8480:8080"
+      - "127.0.0.1:8481:8081"
+      - "127.0.0.1:8482:8082"
+    env_file: .env
+    environment:
+      runmode: production
+      SERVERPOD_API_SERVER_PUBLIC_HOST: karmahome-api.144-91-68-150.sslip.io
+      SERVERPOD_API_SERVER_PUBLIC_PORT: "443"
+      SERVERPOD_API_SERVER_PUBLIC_SCHEME: https
+      SERVERPOD_WEB_SERVER_PUBLIC_HOST: karmahome.144-91-68-150.sslip.io
+      SERVERPOD_WEB_SERVER_PUBLIC_PORT: "443"
+      SERVERPOD_WEB_SERVER_PUBLIC_SCHEME: https
+      SERVERPOD_INSIGHTS_SERVER_PUBLIC_HOST: localhost
+      SERVERPOD_INSIGHTS_SERVER_PUBLIC_PORT: "8481"
+      SERVERPOD_INSIGHTS_SERVER_PUBLIC_SCHEME: http
+      SERVERPOD_DATABASE_HOST: postgres
+      SERVERPOD_DATABASE_PORT: "5432"
+      SERVERPOD_DATABASE_NAME: hackathon_serverpod
+      SERVERPOD_DATABASE_USER: postgres
+      SERVERPOD_DATABASE_REQUIRE_SSL: "false"
+      # Browsers may only call the API from the web app; phone builds send no
+      # Origin header, so they are not affected.
+      SERVERPOD_ALLOWED_ORIGINS: https://karmahome.144-91-68-150.sslip.io
+      SERVERPOD_REDIS_ENABLED: "false"
+      SERVERPOD_SESSION_CONSOLE_LOG_ENABLED: "true"
+    depends_on:
+      - postgres
+
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: hackathon_serverpod
+      POSTGRES_PASSWORD: ${SERVERPOD_DATABASE_PASSWORD}
+    volumes:
+      - data:/var/lib/postgresql/data
+
+volumes:
+  data:

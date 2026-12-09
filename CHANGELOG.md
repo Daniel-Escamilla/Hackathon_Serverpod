@@ -12,6 +12,16 @@ is promoted, that section gets the new number and the date, the app's `version` 
 
 ## [Unreleased]
 
+### Added
+
+- **Email codes from a self-hosted server.** With `smtpPassword` (and `smtpUsername`) set, the
+  server sends the sign-up and password-reset codes over SMTP instead of the Serverpod Cloud
+  email service, which only works on Cloud. Without it nothing changes.
+- **Deleting your account from the app**, as Google Play requires: «Borrar mi cuenta» at the
+  bottom of the home tab. The person leaves their home as with «Salir», their old membership rows
+  stay for the history but lose their name and picture, and the auth user goes with its email,
+  password, Google link and sessions.
+
 ## [1.0.0] - 2026-10-13
 
 The submission to the Build Something Real hackathon.

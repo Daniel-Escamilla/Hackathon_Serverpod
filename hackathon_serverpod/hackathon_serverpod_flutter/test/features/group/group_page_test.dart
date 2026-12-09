@@ -13,12 +13,16 @@ import '../../helpers/harness.dart';
 class FakeAuth extends AuthRepository {
   final _session = ValueNotifier<AuthSuccess?>(null);
   bool signedOut = false;
+  bool deleted = false;
 
   @override
   ValueListenable<AuthSuccess?> get session => _session;
 
   @override
   Future<void> signOut() async => signedOut = true;
+
+  @override
+  Future<void> deleteAccount() async => deleted = true;
 }
 
 /// Ana administers the group; Bea is a plain member. [me] picks who is
@@ -200,5 +204,33 @@ void main() {
 
     expect(group.fakeAuth.signedOut, isTrue);
     expect(find.text('Entrar con email'), findsOneWidget);
+  });
+
+  group('deleting the account', () {
+    testWidgets('asks first and does nothing on cancel', (tester) async {
+      final group = AdminGroupController(me: 2);
+      await openScreen(tester, groupTab, group: group);
+
+      await scrollAndTap(tester, find.text('Borrar mi cuenta'));
+      expect(find.text('¿Borrar tu cuenta?'), findsOneWidget);
+      await tapLabel(tester, 'Cancelar');
+
+      expect(group.fakeAuth.deleted, isFalse);
+    });
+
+    testWidgets('a confirmed delete lands on the welcome screen', (
+      tester,
+    ) async {
+      final group = AdminGroupController(me: 2);
+      await openScreen(tester, groupTab, group: group);
+
+      await scrollAndTap(tester, find.text('Borrar mi cuenta'));
+      await tester.tap(find.text('Borrar cuenta').last);
+      await tester.pumpAndSettle();
+
+      expect(group.fakeAuth.deleted, isTrue);
+      expect(group.fakeAuth.signedOut, isFalse);
+      expect(find.text('Entrar con email'), findsOneWidget);
+    });
   });
 }

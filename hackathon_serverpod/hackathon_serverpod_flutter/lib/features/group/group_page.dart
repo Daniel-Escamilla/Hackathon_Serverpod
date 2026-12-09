@@ -196,6 +196,12 @@ class _Body extends StatelessWidget {
             kind: AppButtonKind.danger,
             onPressed: () => _leave(context, group),
           ),
+          const SizedBox(height: 8),
+          AppButton(
+            label: l10n.deleteAccountAction,
+            kind: AppButtonKind.danger,
+            onPressed: () => _deleteAccount(context),
+          ),
         ],
       ),
     );
@@ -216,6 +222,35 @@ class _Body extends StatelessWidget {
       await controller.leave();
       if (context.mounted) {
         leaveHome(context, l10n.leftHomeNotice, isError: false);
+      }
+    } catch (e) {
+      if (context.mounted) {
+        showMessage(context, failureMessage(e, l10n), isError: true);
+      }
+    }
+  }
+
+  /// Deletes the account for good, as Google Play requires an app with
+  /// accounts to offer, and back to the welcome screen.
+  Future<void> _deleteAccount(BuildContext context) async {
+    final l10n = AppLocalizations.of(context);
+    final confirmed = await confirmAction(
+      context,
+      title: l10n.deleteAccountTitle,
+      body: l10n.deleteAccountBody,
+      action: l10n.deleteAccountConfirm,
+      destructive: true,
+    );
+    if (!confirmed || !context.mounted) return;
+    try {
+      await controller.auth.deleteAccount();
+      if (context.mounted) {
+        await signOutToStart(
+          context,
+          auth: controller.auth,
+          message: l10n.accountDeletedNotice,
+          alreadySignedOut: true,
+        );
       }
     } catch (e) {
       if (context.mounted) {

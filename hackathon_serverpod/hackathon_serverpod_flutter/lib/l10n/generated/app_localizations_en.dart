@@ -1076,6 +1076,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get leaveHomeConfirm => 'Leave';
 
   @override
+  String get deleteAccountAction => 'Delete my account';
+
+  @override
+  String get deleteAccountTitle => 'Delete your account?';
+
+  @override
+  String get deleteAccountBody =>
+      'Your account, your email and your Google sign-in will be deleted. You will leave your home and your name will disappear from its history. This cannot be undone.';
+
+  @override
+  String get deleteAccountConfirm => 'Delete account';
+
+  @override
+  String get accountDeletedNotice => 'Your account has been deleted.';
+
+  @override
   String get leftHomeNotice =>
       'You left the home. You can create another one or join with a code.';
 

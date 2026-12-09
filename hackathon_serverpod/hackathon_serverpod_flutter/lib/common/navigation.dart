@@ -66,10 +66,11 @@ Future<void> signOutToStart(
   BuildContext context, {
   AuthRepository auth = const AuthRepository(),
   String? message,
+  bool alreadySignedOut = false,
 }) async {
   final navigator = Navigator.of(context);
   if (message != null) showMessage(context, message, sound: AppSound.success);
-  await auth.signOut();
+  if (!alreadySignedOut) await auth.signOut();
   navigator.pushAndRemoveUntil(
     MaterialPageRoute<void>(builder: (_) => AuthGate(auth: auth)),
     (_) => false,

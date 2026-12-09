@@ -22,6 +22,14 @@ class AuthRepository {
 
   Future<void> signOut() => client.auth.signOutDevice();
 
+  /// Deletes the signed-in account on the server for good, then forgets the
+  /// session here. The server has already revoked it, so there is nothing
+  /// left to sign out of: only the device's copy is cleared.
+  Future<void> deleteAccount() => guardServerCall(() async {
+    await client.account.deleteAccount();
+    await client.auth.updateSignedInUser(null);
+  });
+
   /// Signs in and keeps the session, so the auth gate moves on by itself.
   Future<void> login(String email, String password) =>
       guardServerCall(() async {
