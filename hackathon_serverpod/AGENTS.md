@@ -105,7 +105,7 @@ The server enables Google only when `googleClientSecret` is in `config/passwords
 
 - **Never print, log, commit or paste the secret**, and never ask for it in the conversation. To check it is in place, parse `passwords.yaml` and report only whether the key exists. If someone needs it, point them to whoever holds it.
 - **On the web it works from the two origins registered in Google Cloud Console**: `http://localhost:8082`, the app built into `web/app` and served by `serverpod start`, which returns to `/auth/callback`; and `http://localhost:8095`, `flutter run -d web-server --web-port 8095`, where a debug build returns to the static copy in `hackathon_serverpod_flutter/web/auth/callback.html` (`googleWebRedirectUri` in `lib/client.dart`). Any other port is rejected by Google; that is expected, not a bug to fix in code.
-- **On Android** the device's debug SHA-1 has to be registered in Google Cloud Console for `com.example.hackathon_serverpod_flutter`; the code has nothing to change for it. Changing the `applicationId` means a new Android OAuth client.
+- **On Android** the device's debug SHA-1 has to be registered in Google Cloud Console for `es.volmer.karmahome`, the `applicationId` since the app went to Google Play (it was `com.example.hackathon_serverpod_flutter`); the code has nothing to change for it. Changing the `applicationId` means a new Android OAuth client. Release builds sign with the upload key named in the git-ignored `android/key.properties`, and fall back to the debug key without it.
 
 ## Flutter conventions
 
